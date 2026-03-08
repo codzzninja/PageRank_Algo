@@ -1,0 +1,10 @@
+services:
+  pagerank_parallel:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.parallel
+    container_name: pagerank_parallel
+    volumes:
+      - ../:/app
+    working_dir: /app
+    command: bash -c "mpirun --allow-run-as-root --oversubscribe -np 8 python3 mpi/pagerank_mpi.py | tee /app/results/output_parallel.log"

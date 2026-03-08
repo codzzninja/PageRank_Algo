@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Search Engine</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="home-container">
+        <!-- Logo -->
+        <div class="logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+
+        <!-- Search Form -->
+        <form action="/search" method="GET"
+            style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="search-box glass">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" name="q" class="search-input" placeholder="Search the web..." autofocus
+                    autocomplete="off">
+            </div>
+
+            <div class="search-buttons">
+                <button type="submit" class="primary-btn">Google Search</button>
+                <button type="button" class="primary-btn"
+                    onclick="window.location.href='/search?q=I+am+feeling+lucky'">I'm Feeling Lucky</button>
+            </div>
+        </form>
+
+        <!-- PageRank Control Dashboard -->
+        <div class="simulation-card glass" style="margin-top: 60px; max-width: 600px; width: 100%; text-align: center;">
+            <h3 style="margin-bottom: 20px; font-weight: 500; font-size: 1.2rem;">Simulation Control Center</h3>
+            <p style="color: var(--url-color); font-size: 0.9rem; margin-bottom: 25px;">Select an algorithm to compute
+                page authority and simulate the search ranking process.</p>
+
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button class="primary-btn"
+                    onclick="window.location.href='/compute?mode=sequential&q=' + encodeURIComponent(document.querySelector('.search-input').value)"
+                    style="flex: 1;">Sequential</button>
+                <button class="primary-btn"
+                    onclick="window.location.href='/compute?mode=parallel&q=' + encodeURIComponent(document.querySelector('.search-input').value)"
+                    style="flex: 1; border-color: #4285f4; color: #4285f4;">Parallel (MPI)</button>
+                <button class="primary-btn"
+                    onclick="window.location.href='/compute?mode=distributed&q=' + encodeURIComponent(document.querySelector('.search-input').value)"
+                    style="flex: 1; background: var(--accent-color); border: none;">Distributed</button>
+            </div>
+
+            <div style="margin-top: 20px; font-size: 0.8rem; color: var(--url-color);">
+                <span class="material-icons" style="font-size: 14px; vertical-align: middle;">info</span>
+                Parallel and Distributed modes utilize MPI for high-performance link analysis.
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

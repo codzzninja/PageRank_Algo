@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} - Google Search</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Top Nav Header -->
+    <div class="results-header">
+        <a href="/" class="results-logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </a>
+        <form action="/search" method="GET" style="flex-grow: 1;">
+            <div class="search-box header-search-box glass">
+                <input type="text" name="q" class="search-input" value="{{ query }}" autocomplete="off">
+                <button type="submit" style="background:transparent; border:none; cursor:pointer;"
+                    class="material-icons search-icon">search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Main Results Container -->
+    <div class="results-container">
+        <!-- compute controls -->
+        <div class="compute-controls glass"
+            style="margin-bottom:30px; padding: 15px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 15px;">
+            <span style="font-weight:600; color: var(--url-color);">Compute Authority:</span>
+            <button class="primary-btn"
+                onclick="window.location.href='/compute?mode=sequential&q=' + encodeURIComponent(document.querySelector('.search-input').value)">Sequential</button>
+            <button class="primary-btn"
+                onclick="window.location.href='/compute?mode=parallel&q=' + encodeURIComponent(document.querySelector('.search-input').value)">Parallel</button>
+            <button class="primary-btn"
+                onclick="window.location.href='/compute?mode=distributed&q=' + encodeURIComponent(document.querySelector('.search-input').value)">Distributed</button>
+        </div>
+
+        {% if error %}
+        <div class="error-message glass" style="padding: 20px; color: #ea4335;">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% elif results %}
+        <div class="results-count">About {{ results|length }} results (0.04 seconds)</div>
+
+        {% for res in results %}
+        <div class="result-item" style="animation-delay: {{ loop.index0 * 0.05 }}s">
+            <div class="result-url-container">
+                <cite class="result-url">{{ res.metadata.url }}</cite>
+                <span class="material-icons" style="color: #9aa0a6; font-size: 14px; margin-left: 5px;">more_vert</span>
+            </div>
+            <a href="{{ res.metadata.url }}" class="result-title">{{ res.metadata.title }}</a>
+            <p class="result-snippet">{{ res.metadata.content }}</p>
+            <div class="result-meta">
+                <span class="meta-pill"
+                    style="background: rgba(66, 133, 244, 0.1); color: #4285f4; border-color: rgba(66, 133, 244, 0.2);">Relevance:
+                    {{ "%.2f"|format(res.score * 100) }}%</span>
+                <span class="meta-pill">TF-IDF: {{ "%.4f"|format(res.tf_idf_score) }}</span>
+                <span class="meta-pill">PageRank: {{ "%.4f"|format(res.pagerank_score) }}</span>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div style="margin-top:40px; font-size: 1.1rem;" class="glass">
+            <p>Your search - <strong>{{ query }}</strong> - did not match any documents.</p>
+            <p style="margin-top:15px; font-size: 1rem;">Suggestions:</p>
+            <ul style="line-height: 1.8; font-size: 1rem;">
+                <li>Make sure all words are spelled correctly.</li>
+                <li>Try different keywords.</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
